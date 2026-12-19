@@ -1,0 +1,17 @@
+[project]
+name = "test-pilot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "docker>=7.2.0",
+    "dotenv>=0.9.9",
+    "langchain>=1.6.0",
+    "langchain-groq>=1.2.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "analysis-container",
+]

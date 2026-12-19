@@ -1,0 +1,13 @@
+# env variables
+.env
+
+# folders
+analysis-container/
+*/__pycache__/
+__pycache__/
+
+# files
+random.txt
+
+# venv
+.venv/
