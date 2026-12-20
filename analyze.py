@@ -1,4 +1,4 @@
-from relevant_extract import (scan_repo,scan_specifications,
+from app.core.relevant_extract import (scan_repo,scan_specifications,
                               scan_for_tests, relevant_source_code)
 
 from pathlib import Path
@@ -7,6 +7,15 @@ import json
 REPO_PATH = Path("/workspace/repo")
 
 def main(repo_path:str=None):
+    """run the analysis to extract relevant source code after
+       scanning through whole cloned repo directory
+
+    Args:
+        repo_path (str, optional): cloned repo directory path Defaults to None.
+
+    Returns:
+        dict: name of file as 'key', the source code inside as 'value'.
+    """
     
     files = scan_repo(repo_path=repo_path)
     specfications = scan_specifications(repo_path=repo_path,
