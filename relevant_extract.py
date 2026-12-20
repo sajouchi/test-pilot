@@ -1,9 +1,15 @@
-import re
 import tomllib
-
 from pathlib import Path
 
 def scan_repo(repo_path:str=None) -> list:
+    """Scans the cloned repo directory to list out all relevant files
+
+    Args:
+        repo_path (str): absolute path prefered of the cloned repo directory. Defaults to None.
+
+    Returns:
+        list: paths leading to the relevant filess
+    """
     
     ignore = ['.git','.gitignore',".venv", "__pycache__","__init__.py"] # files to ignore
     
@@ -29,6 +35,15 @@ def detect_frameworks():
 
 def scan_specifications(repo_path:str=None,
                         files:list=None) -> dict:
+    """Scan for requirements and other various dependencies files
+
+    Args:
+        repo_path (str, optional): cloned repo directory path Defaults to None.
+        files (list, optional): scanned files list. Defaults to None.
+
+    Returns:
+        dict: 'keys' as the specification name and 'values' as its data
+    """
     
     for file in files:
         if "pyproject.toml" in file:
@@ -46,6 +61,16 @@ def scan_specifications(repo_path:str=None,
 
 def scan_for_tests(repo_path:str=None,
                    files:list=None):
+    """Scan for pre-existing test files in the repo scanned files
+
+    Args:
+        repo_path (str, optional): cloned repo directory path, Defaults to None.
+        files (list, optional): scanned files list. Defaults to None.
+
+    Returns:
+        dict: 'keys' as the test file name and 'values' as its inside data, 
+               returns 'None' if none present.
+    """
     
     result = {}
     
@@ -65,7 +90,16 @@ def scan_for_tests(repo_path:str=None,
 
 def relevant_source_code(repo_path:str=None,
                          files:list=None)->dict:
-    
+    """Extracts the relevant source code, the name of the file becomes the "key" and the
+        source code inside is the 'value'.
+
+    Args:
+        repo_path (str, optional): cloned repo directory path Defaults to None.
+        files (list, optional): scanned files list. Defaults to None.
+
+    Returns:
+        dict: name of file as 'key', the source code inside as 'value'.
+    """
     ignore = ['README.md','requirements.txt','.toml']
     
     result = {}
@@ -79,4 +113,3 @@ def relevant_source_code(repo_path:str=None,
             result[file]=f.read().replace("\n",r"\n")
     
     return result
-
